@@ -80,6 +80,11 @@
         "type": "custom-link",
         "label": "嵌入",
         "link": "/integration/embed/"
+      },
+      {
+        "type": "custom-link",
+        "label": "嵌入薄路由壳",
+        "link": "/integration/embed-thin-router/"
       }
     ]
   }

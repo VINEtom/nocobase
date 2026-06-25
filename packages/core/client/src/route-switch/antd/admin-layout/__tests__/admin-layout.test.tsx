@@ -7,11 +7,20 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
-import { ACLMenuItemProvider, AdminLayout, BlockSchemaComponentPlugin, CurrentUserProvider } from '@nocobase/client';
+import { ACLMenuItemProvider, BlockSchemaComponentPlugin, CurrentUserProvider } from '@nocobase/client';
 import { renderAppOptions, screen, waitFor } from '@nocobase/test/client';
 import React from 'react';
+import { AdminDynamicPage, AdminLayout, AdminProvider, InternalAdminLayout, LayoutContent } from '../';
 
 describe('AdminLayout', () => {
+  it('exposes display names for the admin page layout chain', () => {
+    expect(AdminDynamicPage.displayName).toBe('AdminDynamicPage');
+    expect(LayoutContent.displayName).toBe('LayoutContent');
+    expect(InternalAdminLayout.displayName).toBe('InternalAdminLayout');
+    expect(AdminProvider.displayName).toBe('AdminProvider');
+    expect(AdminLayout.displayName).toBe('AdminLayout');
+  });
+
   // 该测试点，已有 e2e 测试，跳过
   it.skip('should render correctly', async () => {
     await renderAppOptions({

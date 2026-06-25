@@ -76,6 +76,7 @@ export const CurrentRouteProvider: FC<{ uid: string }> = memo(({ children, uid }
   const routeNode = useMemo(() => findRouteBySchemaUid(uid, allAccessRoutes), [uid, allAccessRoutes]);
   return <NocoBaseRouteContext.Provider value={routeNode}>{children}</NocoBaseRouteContext.Provider>;
 });
+CurrentRouteProvider.displayName = 'CurrentRouteProvider';
 
 export const useCurrentRoute = () => {
   return useContext(NocoBaseRouteContext) || {};
@@ -130,6 +131,7 @@ const RoutesRequestProvider: FC = ({ children }) => {
     </AllAccessDesktopRoutesContext.Provider>
   );
 };
+RoutesRequestProvider.displayName = 'RoutesRequestProvider';
 
 const noAccessPermission = (currentPageUid: string, allAccessRoutes: NocoBaseDesktopRoute[]) => {
   if (!currentPageUid) {
@@ -170,6 +172,7 @@ export const AdminDynamicPage = () => {
     </KeepAlive>
   );
 };
+Object.assign(AdminDynamicPage, { displayName: 'AdminDynamicPage' });
 
 const layoutContentClass = css`
   display: flex;
@@ -278,6 +281,7 @@ export const LayoutContent = () => {
     </div>
   );
 };
+Object.assign(LayoutContent, { displayName: 'LayoutContent' });
 
 const NocoBaseLogo = () => {
   const result = useSystemSettings();
@@ -298,6 +302,7 @@ const NocoBaseLogo = () => {
     <div className={hasLogo ? className1WithFixedWidth : className1WithAutoWidth}>{result?.loading ? null : logo}</div>
   );
 };
+Object.assign(NocoBaseLogo, { displayName: 'NocoBaseLogo' });
 
 /**
  * Fix the issue where SchemaToolbar cannot be displayed normally in Group
@@ -318,6 +323,7 @@ const MenuSchemaToolbarWithContainer = () => {
     </>
   );
 };
+Object.assign(MenuSchemaToolbarWithContainer, { displayName: 'MenuSchemaToolbarWithContainer' });
 
 const menuItemStyle = { display: 'flex', alignItems: 'center', justifyContent: 'space-between' };
 const MobileMenuControlContext = React.createContext<{
@@ -325,6 +331,7 @@ const MobileMenuControlContext = React.createContext<{
 }>({
   closeMobileMenu: () => {},
 });
+MobileMenuControlContext.displayName = 'MobileMenuControlContext';
 
 const GroupItem: FC<{ item: any }> = (props) => {
   const { item } = props;
@@ -353,6 +360,7 @@ const GroupItem: FC<{ item: any }> = (props) => {
     </ParentRouteContext.Provider>
   );
 };
+GroupItem.displayName = 'GroupItem';
 
 const WithTooltip: FC<{ title: string; hidden: boolean; badgeProps: any }> = (props) => {
   const { inHeader } = useContext(HeaderContext);
@@ -377,6 +385,7 @@ const WithTooltip: FC<{ title: string; hidden: boolean; badgeProps: any }> = (pr
     </RouteContext.Consumer>
   );
 };
+WithTooltip.displayName = 'WithTooltip';
 
 const MenuItem: FC<{ item: any; options: { isMobile: boolean; collapsed: boolean } }> = (props) => {
   const { item } = props;
@@ -533,6 +542,7 @@ const MenuItem: FC<{ item: any; options: { isMobile: boolean; collapsed: boolean
     </ParentRouteContext.Provider>
   );
 };
+MenuItem.displayName = 'MenuItem';
 
 const resetStyle = css`
   .ant-layout-sider-children {
@@ -561,6 +571,7 @@ const contentStyle = {
 };
 
 const HeaderContext = React.createContext<{ inHeader: boolean }>({ inHeader: false });
+HeaderContext.displayName = 'HeaderContext';
 
 const popoverStyle = css`
   .ant-popover-inner {
@@ -598,6 +609,7 @@ const MobileActions: FC = (props) => {
     </Popover>
   );
 };
+MobileActions.displayName = 'MobileActions';
 
 const actionsRender: any = (props) => {
   if (props.isMobile) {
@@ -610,8 +622,10 @@ const actionsRender: any = (props) => {
 const MenuItemTitle: React.FC = (props) => {
   return <>{props.children}</>;
 };
+MenuItemTitle.displayName = 'MenuItemTitle';
 
 const MenuItemTitleWithTooltip = withTooltipComponent(MenuItemTitle);
+Object.assign(MenuItemTitleWithTooltip, { displayName: 'MenuItemTitleWithTooltip' });
 
 const menuItemRender = (item, dom, options) => {
   return (
@@ -672,6 +686,7 @@ const CollapsedButton: FC<{ collapsed: boolean }> = (props) => {
     </RouteContext.Consumer>
   );
 };
+CollapsedButton.displayName = 'CollapsedButton';
 
 const collapsedButtonRender = (collapsed, dom) => {
   return <CollapsedButton collapsed={collapsed}>{dom}</CollapsedButton>;
@@ -707,6 +722,7 @@ const HeaderWrapper: FC = (props) => {
     </span>
   );
 };
+HeaderWrapper.displayName = 'HeaderWrapper';
 const headerRender = (props: HeaderViewProps, defaultDom: React.ReactNode) => {
   return <HeaderWrapper>{defaultDom}</HeaderWrapper>;
 };
@@ -718,6 +734,7 @@ const IsMobileLayoutContext = React.createContext<{
   isMobileLayout: false,
   setIsMobileLayout: () => {},
 });
+IsMobileLayoutContext.displayName = 'IsMobileLayoutContext';
 
 const MobileLayoutProvider: FC = (props) => {
   const [isMobileLayout, setIsMobileLayout] = useState(false);
@@ -725,6 +742,7 @@ const MobileLayoutProvider: FC = (props) => {
 
   return <IsMobileLayoutContext.Provider value={value}>{props.children}</IsMobileLayoutContext.Provider>;
 };
+MobileLayoutProvider.displayName = 'MobileLayoutProvider';
 
 export const useMobileLayout = () => {
   const { isMobileLayout, setIsMobileLayout } = useContext(IsMobileLayoutContext);
@@ -901,6 +919,7 @@ export const InternalAdminLayout = (props) => {
     </div>
   );
 };
+Object.assign(InternalAdminLayout, { displayName: 'InternalAdminLayout' });
 
 /**
  * 用来调用 setIsMobileLayout 的组件
@@ -916,6 +935,7 @@ function SetIsMobileLayout(props: { isMobile: boolean; children: any }) {
 
   return props.children;
 }
+Object.assign(SetIsMobileLayout, { displayName: 'SetIsMobileLayout' });
 
 const NavigateToDefaultPage: FC = (props) => {
   const { allAccessRoutes } = useAllAccessDesktopRoutes();
@@ -932,6 +952,7 @@ const NavigateToDefaultPage: FC = (props) => {
     </>
   );
 };
+NavigateToDefaultPage.displayName = 'NavigateToDefaultPage';
 
 const findRouteByMenuSchemaUid = (schemaUid: string, routes: NocoBaseDesktopRoute[]) => {
   if (!routes) return;
@@ -970,6 +991,7 @@ const LegacyRouteCompat: FC = (props) => {
 
   return <>{props.children}</>;
 };
+LegacyRouteCompat.displayName = 'LegacyRouteCompat';
 
 export const AdminProvider = (props) => {
   return (
@@ -994,6 +1016,7 @@ export const AdminProvider = (props) => {
     </CurrentPageUidProvider>
   );
 };
+Object.assign(AdminProvider, { displayName: 'AdminProvider' });
 
 export const AdminLayout = (props) => {
   return (
@@ -1002,6 +1025,7 @@ export const AdminLayout = (props) => {
     </AdminProvider>
   );
 };
+Object.assign(AdminLayout, { displayName: 'AdminLayout' });
 
 export class AdminLayoutPlugin extends Plugin {
   async afterAdd() {
@@ -1040,6 +1064,7 @@ const MenuDesignerButton: FC<{ testId: string }> = (props) => {
     'data-testid': props.testId,
   });
 };
+MenuDesignerButton.displayName = 'MenuDesignerButton';
 
 const MenuTitleWithIcon: FC<{ icon: any; title: string }> = (props) => {
   if (props.icon) {
@@ -1053,6 +1078,7 @@ const MenuTitleWithIcon: FC<{ icon: any; title: string }> = (props) => {
 
   return <>{props.title}</>;
 };
+MenuTitleWithIcon.displayName = 'MenuTitleWithIcon';
 
 export const shouldRenderIconInTitle = ({ depth, isMobile }: { depth: number; isMobile: boolean }) => {
   // ProLayout 在深层菜单和移动端侧栏一级菜单里都可能忽略 icon 字段，因此统一把图标渲染到标题内部。

@@ -9,9 +9,14 @@
 
 import { DocumentTitleProvider, Form, FormItem, Grid, IconPicker, Input } from '@nocobase/client';
 import { renderAppOptions, screen, userEvent, waitFor } from '@nocobase/test/client';
-import { isTabPage, navigateToTab, Page } from '../Page';
+import { isTabPage, navigateToTab, Page, PageTabs } from '../Page';
 
 describe('Page', () => {
+  it('exposes display names for the page content chain', () => {
+    expect(Page.displayName).toBe('Page');
+    expect(PageTabs.displayName).toBe('PageTabs');
+  });
+
   describe('Page Component', () => {
     const title = 'Test Title';
 

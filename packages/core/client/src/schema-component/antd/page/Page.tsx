@@ -118,6 +118,7 @@ const InternalPage = React.memo((props: PageProps) => {
     </>
   );
 });
+InternalPage.displayName = 'InternalPage';
 
 export const useKeepAliveLocationSearch = () => {
   const { active } = useKeepAlive();
@@ -166,8 +167,6 @@ export const Page = React.memo((props: PageProps) => {
   );
 });
 
-Page.displayName = 'NocoBasePage';
-
 export const PageTabs = () => {
   const { loading, disablePageHeader, enablePageTabs, tabUid } = useOutletContext<any>();
   return (
@@ -183,8 +182,8 @@ export const PageTabs = () => {
     </CurrentTabUidContext.Provider>
   );
 };
-
 Page.displayName = 'Page';
+Object.assign(PageTabs, { displayName: 'PageTabs' });
 
 const className1 = css`
   > .nb-grid-container:not(:last-child) {
@@ -259,6 +258,7 @@ const InternalPageContent = (props: PageContentProps) => {
     </div>
   );
 };
+Object.assign(InternalPageContent, { displayName: 'InternalPageContent' });
 
 const PageContent = memo((props: PageContentProps) => {
   return (
@@ -267,6 +267,7 @@ const PageContent = memo((props: PageContentProps) => {
     </PopupRouteContextResetter>
   );
 });
+PageContent.displayName = 'PageContent';
 
 const TabBadge: FC<{ tabRoute: NocoBaseDesktopRoute; style?: React.CSSProperties }> = (props) => {
   const badgeCount = useEvaluatedExpression(props.tabRoute.options?.badge?.count);
@@ -284,6 +285,7 @@ const TabBadge: FC<{ tabRoute: NocoBaseDesktopRoute; style?: React.CSSProperties
     </Badge>
   );
 };
+TabBadge.displayName = 'TabBadge';
 
 const NocoBasePageHeaderTabs: FC<{ className: string; activeKey: string }> = ({ className, activeKey }) => {
   const fieldSchema = useFieldSchema();
@@ -369,7 +371,7 @@ const NocoBasePageHeaderTabs: FC<{ className: string; activeKey: string }> = ({ 
         </Button>
       )
     );
-  }, [dn, getAriaLabel, options?.components, options?.scope, t, theme]);
+  }, [createRoute, currentRoute.id, dn, getAriaLabel, options?.components, options?.scope, t, theme]);
 
   const enablePageTabs = currentRoute.enableTabs;
 
@@ -416,13 +418,7 @@ const NocoBasePageHeaderTabs: FC<{ className: string; activeKey: string }> = ({ 
         };
       })
       .filter(Boolean);
-  }, [
-    fieldSchema,
-    className,
-    t,
-    fieldSchema.mapProperties((schema) => schema.title || t('Unnamed')).join(),
-    currentRoute,
-  ]);
+  }, [className, compile, currentRoute, routeT, t]);
 
   const { onDragEnd } = useMenuDragEnd();
 
@@ -439,6 +435,7 @@ const NocoBasePageHeaderTabs: FC<{ className: string; activeKey: string }> = ({ 
     </DndContext>
   ) : null;
 };
+NocoBasePageHeaderTabs.displayName = 'NocoBasePageHeaderTabs';
 
 const NocoBasePageHeader = React.memo(({ activeKey, className }: { activeKey: string; className: string }) => {
   const fieldSchema = useFieldSchema();
